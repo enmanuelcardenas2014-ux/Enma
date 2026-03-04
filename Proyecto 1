@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ALERTA DEL SISTEMA</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #ff0000;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        #mensaje {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border: 2px solid #ff0000;
+            padding: 20px;
+            display: none; /* Se oculta al inicio */
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background: #ff0000;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #contador {
+            font-size: 5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="inicio">
+        <h1>SISTEMA DE SEGURIDAD</h1>
+        <p>Se requiere verificación de usuario para continuar.</p>
+        <button onclick="iniciarBroma()">VERIFICAR</button>
+    </div>
+
+    <div id="mensaje">
+        <p>SE HA DETECTADO UN MARICO EN EL ÁREA.</p>
+        <p>APAGUE EL DISPOSITIVO O EXPLOTARÁ EN:</p>
+        <div id="contador">10</div>
+    </div>
+
+    <audio id="sonidoExplosion" src="https://www.soundjay.com/mechanical/sounds/explosion-01.mp3"></audio>
+
+    <script>
+        function iniciarBroma() {
+            // Ocultar el botón de inicio y mostrar el mensaje
+            document.getElementById('inicio').style.display = 'none';
+            document.getElementById('mensaje').style.display = 'block';
+
+            let segundos = 10;
+            const displayContador = document.getElementById('contador');
+            const audio = document.getElementById('sonidoExplosion');
+
+            const intervalo = setInterval(() => {
+                segundos--;
+                displayContador.innerText = segundos;
+
+                if (segundos <= 0) {
+                    clearInterval(intervalo);
+                    audio.play(); // Reproduce el sonido
+                    alert("¡BOOM!"); // Un aviso final para rematar
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
